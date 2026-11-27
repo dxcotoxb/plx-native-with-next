@@ -591,7 +591,7 @@ impl PlayerScreen {
             // second: its stamp is the term, so no line is worded to compare. The clock face is the minute.
             mix(self.model.wall.map_or(0, |w| w.unix_s().div_euclid(60) as u64));
             if let (Some(info), Some(wall)) = (plx_media::route::live_info(ps), self.model.wall) {
-                mix(plx_ui::fmt::phase(info.channel.airings.begins_at(), info.channel.airings.ends_at(), wall.unix_s()).stamp());
+                mix(plx_ui::fmt::phase(info.channel.begins_at, info.channel.ends_at, wall.unix_s()).stamp());
                 mix(i64::from(wall.utc_offset_s) as u64);
             }
         }
@@ -1078,8 +1078,18 @@ impl<H: PlayerLike + crate::registry::MetadataLike> Machine<H> for PlayerScreen 
                         // The ENGINE's focus decides what OK means and which group a re-delivered
                         // edge belongs to; `hud.nav` only mirrors it.
                         let focused = cx.focus.current.map(|k| k.elem);
+
+                        if *edge == Edge::Down && !*at_edge {
+                            if *sym == 814 || *wcode == 814 {
+                                self.step_chapter(true, cx, fx);
+                                return Handled::Yes;
+                            } else if *sym == 813 || *wcode == 813 {
+                                self.step_chapter(false, cx, fx);
+                                return Handled::Yes;
+                            }
+                        }
                         let classified = consts::classify_input(*key, *sym, *wcode);
-                        if *edge == Edge::Down && !at_edge {
+                        if *edge == Edge::Down && !*at_edge {
                             if *key != plx_machine::machine::Key::Other || consts::is_remote_bound(*sym, *wcode) {
                                 self.hud.note_fresh_press(ps, input.at.ms, H::transport_paused(cx));
                             }
@@ -2430,7 +2440,31 @@ impl PlayerScreen {
         self.publish();
     }
 
-    /// **A chapter's card was pressed**: seek to where it starts, and the strip goes away.
+    /// Jump to the previous or next chapter without opening the chapters strip.
+    fn step_chapter<H: PlayerLike + crate::registry::MetadataLike>(
+        &mut self,
+        next: bool,
+        cx: &Cx<'_, H>,
+        fx: &mut Effects<'_, H>,
+    ) {
+        let open = self.hud.sections.bits() | Section::Chapters.open_bit();
+        let Some((_, src)) = self.strip_source_in(cx, open) else {
+            return;
+        };
+
+        let current = src.seat_at(&self.model);
+        let target = if next {
+            current.checked_add(1)
+        } else {
+            current.checked_sub(1)
+        };
+
+        let Some(ns) = target.and_then(|i| src.start_ns(i)) else {
+            return;
+        };
+
+        Self::ask(fx, PlayerReq::SeekTo(ns));
+    }
     fn chapter_pressed<H: PlayerLike + crate::registry::MetadataLike>(
         &mut self,
         elem: u32,
@@ -3804,8 +3838,8 @@ pub(crate) mod step_ladder_tests {
         const BEGIN: i64 = 1_795_640_400;
         let channel = plx_data::livetv::Channel {
             sid: plx_plex::plex::ServerId::from_raw(0), dvr: "7".into(), channel: "C101.242.ersatztv.org".into(),
-            vcn: "101".into(), name: "Family Channel".into(), thumb: String::new(),
-            airings: plx_data::livetv::Airings::on_then(plx_data::livetv::LiveAiring::new("Family Show", BEGIN, BEGIN + 3_600), Vec::new()),
+            vcn: "101".into(), name: "Family Channel".into(), thumb: String::new(), now: "Family Show".into(),
+            now_thumb: String::new(), now_summary: String::new(), begins_at: BEGIN, ends_at: BEGIN + 3_600, later: Vec::new(),
         };
         let mut ps = plx_media::route::PlaybackSession::IDLE;
         plx_media::route::mark_live_channel_for_test(&mut ps, channel);
