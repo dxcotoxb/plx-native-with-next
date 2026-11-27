@@ -591,7 +591,7 @@ impl PlayerScreen {
             // second: its stamp is the term, so no line is worded to compare. The clock face is the minute.
             mix(self.model.wall.map_or(0, |w| w.unix_s().div_euclid(60) as u64));
             if let (Some(info), Some(wall)) = (plx_media::route::live_info(ps), self.model.wall) {
-                mix(plx_ui::fmt::phase(info.channel.begins_at, info.channel.ends_at, wall.unix_s()).stamp());
+                mix(plx_ui::fmt::phase(info.channel.airings.begins_at(), info.channel.airings.ends_at(), wall.unix_s()).stamp());
                 mix(i64::from(wall.utc_offset_s) as u64);
             }
         }
