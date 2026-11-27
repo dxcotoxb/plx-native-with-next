@@ -1,0 +1,9 @@
+{"updated":"2026-11-27T23:02:43Z",
+"ci":[],
+"sim":[
+{"id":46079445222,"at":"2026-11-27T22:54:46Z","sha":"f0e0f17f8","title":"Add red and blue remote buttons for chapter navigation","pr":null,"conclusion":"failure","attempt":1,"jobs":{"Windows launcher syntax":22,"macOS tests against bundled FFmpeg and ASS":465},"failed":["Linux simulator build + launch","macOS simulator build + launch"]}
+],
+"nightly":[],
+"cancelled":{},
+"daily":[],
+"flaky":[]}
