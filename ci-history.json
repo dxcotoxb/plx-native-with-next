@@ -1,11 +1,12 @@
-{"updated":"2026-11-27T23:22:26Z",
+{"updated":"2026-11-27T23:34:24Z",
 "ci":[
 {"id":46079445379,"at":"2026-11-27T22:54:46Z","sha":"f0e0f17f8","title":"Add red and blue remote buttons for chapter navigation","pr":null,"conclusion":"failure","attempt":1,"jobs":{"which gates apply":4,"host python/shell/C gates":266,"host harness tests":263},"failed":["armv7 cross-build and artifact assertions","cross-build (armv7) + artifact assertions","host checks (NOT a device gate)","host lint + type-checks","host unit tests (default features)","host unit tests (hostsim)"]},
 {"id":46080901745,"at":"2026-11-27T23:09:46Z","sha":"1f2d94d97","title":"Fix live channel airing access","pr":null,"conclusion":"failure","attempt":1,"jobs":{"which gates apply":4,"armv7 cross-build and artifact assertions":536,"host harness tests":221,"host unit tests (hostsim)":300,"host python/shell/C gates":320,"cross-build (armv7) + artifact assertions":2},"failed":["host checks (NOT a device gate)","host lint + type-checks","host unit tests (default features)"]}
 ],
 "sim":[
 {"id":46079445222,"at":"2026-11-27T22:54:46Z","sha":"f0e0f17f8","title":"Add red and blue remote buttons for chapter navigation","pr":null,"conclusion":"failure","attempt":1,"jobs":{"Windows launcher syntax":22,"macOS tests against bundled FFmpeg and ASS":465},"failed":["Linux simulator build + launch","macOS simulator build + launch"]},
-{"id":46080901640,"at":"2026-11-27T23:09:46Z","sha":"1f2d94d97","title":"Fix live channel airing access","pr":null,"conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":203,"Windows launcher syntax":19,"macOS simulator build + launch":371,"Linux simulator build + launch":533}}
+{"id":46080901640,"at":"2026-11-27T23:09:46Z","sha":"1f2d94d97","title":"Fix live channel airing access","pr":null,"conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":203,"Windows launcher syntax":19,"macOS simulator build + launch":371,"Linux simulator build + launch":533}},
+{"id":46082600003,"at":"2026-11-27T23:27:32Z","sha":"0922983cc","title":"Update live TV test fixture","pr":null,"conclusion":"success","attempt":1,"jobs":{"macOS tests against bundled FFmpeg and ASS":244,"Linux simulator build + launch":383,"Windows launcher syntax":17,"macOS simulator build + launch":396}}
 ],
 "nightly":[],
 "cancelled":{},
